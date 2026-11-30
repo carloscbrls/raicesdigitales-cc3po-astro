@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const historias = (await getCollection('historias')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = new Intl.DateTimeFormat('es-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title="Historias — Raíces Digitales" description="Historias de la comunidad latina del Central Valley: mentoría, tecnología y fe, contadas por quienes las viven. Cada historia se publica con su versión en audio. Stories from the Latino community of the Central Valley — mentorship, technology, and faith, told by the people living them.">
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img class="brand-chip" src="/images/logo-symbol.svg" alt="" width="36" height="36" /> Raíces Digitales
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#reuniones">Reuniones</a></li>
+        <li><a href="/#que-es">Qué Es</a></li>
+        <li><a href="/#historia">Historia</a></li>
+        <li><a href="/historias/" aria-current="page">Historias</a></li>
+        <li><a href="/#enfoque">Enfoque</a></li>
+        <li><a href="/#talleres">Talleres</a></li>
+        <li><a href="/#ubicaciones">Ubicaciones</a></li>
+        <li><a href="/#unete" class="btn btn-gold" style="padding:0.5rem 1.25rem;font-size:0.875rem;">Asistir a Reunión</a></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Menú" aria-expanded="false" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- ====== HISTORIAS ====== -->
+  <section class="section" style="padding-top:9rem;">
+    <div class="container" style="max-width:800px;">
+      <h1 lang="es" style="text-align:center;">Nuestras <span class="text-gradient">Historias</span></h1>
+      <h1 lang="en" style="text-align:center;">Our <span class="text-gradient">Stories</span></h1>
+      <p lang="es" style="text-align:center;max-width:640px;margin:1.25rem auto 0;">
+        Historias de la comunidad — mentoría, tecnología y fe en el Central Valley — contadas por quienes las viven. Cada historia nace como un relato hablado: aquí la lees y la escuchas, en la voz de quien la cuenta.
+      </p>
+      <p lang="en" style="text-align:center;max-width:640px;margin:1.25rem auto 0;">
+        Stories from the community — mentorship, technology, and faith in the Central Valley — told by the people living them. Every story begins as a spoken piece: here you can read it and hear it, in the teller's own voice.
+      </p>
+      <p style="text-align:center;margin-top:1.25rem;">
+        <a href="/historias/rss.xml" class="btn btn-secondary" style="padding:0.6rem 1.5rem;font-size:0.9rem;">RSS</a>
+      </p>
+
+      {historias.length > 0 ? (
+        <div style="display:flex;flex-direction:column;gap:1.5rem;margin-top:3rem;">
+          {historias.map((h) => (
+            <article class="card">
+              <p style="font-size:0.85rem;color:var(--green-tint);font-weight:600;">{fmt.format(h.data.pubDate)}</p>
+              <h2 style="font-size:1.5rem;margin:0.5rem 0;"><a href={`/historias/${h.id}/`} style="color:var(--white);">{h.data.title}</a></h2>
+              <p>{h.data.description}</p>
+              <p style="margin-top:1rem;"><a href={`/historias/${h.id}/`} class="btn btn-primary" style="padding:0.6rem 1.5rem;font-size:0.9rem;">Leer y escuchar →</a></p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="card" style="margin-top:3rem;text-align:center;">
+          <h2 lang="es" style="font-size:1.5rem;">La primera historia está en camino</h2>
+          <h2 lang="en" style="font-size:1.5rem;">The first story is on its way</h2>
+          <p lang="es" style="margin-top:1rem;">
+            La primera historia — <strong style="color:var(--white);">«Tu presencia digital también es representación»</strong> — está escrita y en revisión. Se publica aquí, con su audio, en cuanto sea aprobada. Sin relleno y sin fechas que no podamos cumplir: cuando una historia aparece en este espacio, es real.
+          </p>
+          <p lang="en" style="margin-top:1rem;">
+            The first story — <strong style="color:var(--white);">"Your digital presence is representation, too"</strong> — is written and in review. It publishes here, with its audio, as soon as it is approved. No filler and no dates we can't keep: when a story appears in this space, it is real.
+          </p>
+          <p style="margin-top:1.5rem;"><a href="/#unete" class="btn btn-gold">Únete a la comunidad</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:var(--white);">
+          <img class="brand-chip" src="/images/logo-symbol.svg" alt="" width="36" height="36" /> Raíces Digitales
+        </div>
+        <p>Fe × Tecnología × Comunidad<br>Donde la fe se encuentra con la tecnología.</p>
+        <p style="margin-top:0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.8);">
+          Un programa de CC3PO LLC
+        </p>
+      </div>
+      <div>
+        <h3>Reuniones</h3>
+        <ul>
+          <li><a href="/#reuniones">Próxima Reunión</a></li>
+          <li><a href="/#talleres">Talleres</a></li>
+          <li><a href="/#ubicaciones">Ubicaciones</a></li>
+          <li><a href="/#unete">Confirmar Asistencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sobre Nosotros</h3>
+        <ul>
+          <li><a href="/#que-es">Qué Es</a></li>
+          <li><a href="/#historia">Nuestra Historia</a></li>
+          <li><a href="/historias/">Historias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conecta</h3>
+        <ul>
+          <li><a href="https://cc3po.com">CC3PO</a></li>
+          <li><a href="https://ccfamily.com/blog/">Blog de CCFamily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" style="max-width:var(--max-width);margin:0 auto;padding:0 var(--space-md);">
+      <p>© 2026 Raíces Digitales. Un programa de CC3PO LLC. Todos los derechos reservados.</p>
+      <p style="margin-top:0.25rem;">✝ "Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos." — Mateo 18:20</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        navLinks.style.display = expanded ? 'none' : 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '100%';
+        navLinks.style.left = '0';
+        navLinks.style.right = '0';
+        navLinks.style.background = 'rgba(15,15,26,0.98)';
+        navLinks.style.padding = '1rem';
+        navLinks.style.borderBottom = '1px solid rgba(109,40,217,0.3)';
+      });
+    }
+  </script>
+
+</Layout>

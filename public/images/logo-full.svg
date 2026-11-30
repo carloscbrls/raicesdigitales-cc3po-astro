@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 96" role="img" aria-label="Raíces Digitales">
+  <!-- Symbol -->
+  <g>
+    <path d="M48 40 C47 25 55 13 71 10 C73 26 64 39 48 40 Z" fill="#15803D"/>
+    <path d="M48 42 C47 31 41 22 30 19 C29 32 36 41 48 42 Z" fill="#15803D"/>
+    <path d="M48 54 V38" stroke="#15803D" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M14 54 H82" stroke="#6D28D9" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M48 54 V75" stroke="#6D28D9" stroke-width="5.5" fill="none"/>
+    <path d="M48 63 H35 V69" stroke="#6D28D9" stroke-width="5.5" fill="none"/>
+    <path d="M48 69 H61 V73" stroke="#6D28D9" stroke-width="5.5" fill="none"/>
+    <circle cx="48" cy="80" r="5" fill="#6D28D9"/>
+    <circle cx="35" cy="74" r="5" fill="#6D28D9"/>
+    <circle cx="61" cy="78" r="5" fill="#6D28D9"/>
+  </g>
+  <!-- Wordmark: "Raíces" in Ink, "Digitales" in Digital Violet -->
+  <text x="114" y="63" font-family="'Noto Sans','Segoe UI',Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-0.5"><tspan fill="#1E1B2E">Raíces </tspan><tspan fill="#6D28D9">Digitales</tspan></text>
+</svg>

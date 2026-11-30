@@ -16,6 +16,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -53,7 +56,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-  <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma / Change language" data-lang="es">EN</button>
+  <button class="lang-toggle" id="lang-toggle" aria-label="EN · Cambiar idioma / Change language" data-lang="es">EN</button>
   <main id="main-content">
       <slot />
     </main>
@@ -67,7 +70,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         document.documentElement.setAttribute('data-lang', next);
         langToggle.setAttribute('data-lang', next);
         langToggle.textContent = next === 'es' ? 'EN' : 'ES';
-        langToggle.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Cambiar a español');
+        langToggle.setAttribute('aria-label', next === 'es' ? 'EN · Cambiar a inglés' : 'ES · Cambiar a español');
         try { localStorage.setItem('raices-lang', next); } catch (e) {}
       });
       try {
@@ -77,6 +80,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           document.documentElement.setAttribute('data-lang', 'en');
           langToggle.setAttribute('data-lang', 'en');
           langToggle.textContent = 'ES';
+          langToggle.setAttribute('aria-label', 'ES · Cambiar a español');
         }
       } catch (e) {}
     }
@@ -90,7 +94,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     position: absolute;
     top: -100px;
     left: 0;
-    background: #7c3aed;
+    background: #6D28D9;
     color: #fff;
     padding: 12px 24px;
     z-index: 10000;
@@ -102,11 +106,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   }
   .skip-link:focus {
     top: 0;
-    outline: 3px solid #7c3aed;
+    outline: 3px solid #6D28D9;
     outline-offset: 2px;
   }
   :focus-visible {
-    outline: 3px solid #7c3aed;
+    outline: 3px solid #6D28D9;
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -146,21 +150,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   
   :root {
-    --purple-deep: #4c1d95;
-    --purple: #7c3aed;
-    --purple-light: #a78bfa;
-    --gold: #f59e0b;
-    --gold-light: #fbbf24;
-    --cream: #fef3c7;
-    --dark: #1a1a2e;
+    --purple-deep: #4C1D95;
+    --purple: #6D28D9;
+    --purple-light: #A78BFA;
+    --green: #15803D;
+    --green-deep: #0F6B34;
+    --green-tint: #4ADE80;
+    --cream: #E7F6EC;
+    --dark: #1E1B2E;
     --darker: #0f0f1a;
     --text: #1f2937;
     --text-light: #6b7280;
     --white: #ffffff;
     --bg: #0f0f1a;
-    --bg-card: rgba(124, 58, 237, 0.08);
-    --gradient-faith: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #f59e0b 100%);
-    --gradient-glow: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    --bg-card: rgba(109, 40, 217, 0.08);
+    --gradient-faith: linear-gradient(135deg, #4C1D95 0%, #6D28D9 55%, #15803D 100%);
+    --gradient-glow: linear-gradient(135deg, #6D28D9 0%, #A78BFA 100%);
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-serif: 'Playfair Display', Georgia, serif;
     --space-xs: 0.5rem;
@@ -190,7 +195,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   }
   
   a { color: var(--purple); text-decoration: none; transition: color 0.2s; }
-  a:hover { color: var(--gold); }
+  a:hover { color: var(--green-tint); }
   
   h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--white); line-height: 1.2; }
   h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
@@ -215,11 +220,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   .btn-primary {
     background: var(--gradient-faith);
     color: var(--white);
-    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    box-shadow: 0 4px 20px rgba(109, 40, 217, 0.4);
   }
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+    box-shadow: 0 8px 30px rgba(109, 40, 217, 0.6);
   }
   .btn-secondary {
     background: transparent;
@@ -232,15 +237,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     border-color: var(--purple);
   }
   .btn-gold {
-    background: var(--gold);
-    color: var(--dark);
+    background: var(--green);
+    color: var(--white);
     font-weight: 700;
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+    box-shadow: 0 4px 20px rgba(21,128,61,.4);
   }
   .btn-gold:hover {
-    background: var(--gold-light);
+    background: var(--green-deep);
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.6);
+    box-shadow: 0 8px 30px rgba(21,128,61,.6);
+  }
+  /* Fit application note (2026-11-29): .nav-links a (0,1,1) outranks .btn-gold (0,1,0),
+     so inside the nav the button rendered 70%-white text (3.29:1) instead of the
+     manifest's paper-on-green (5.02:1). This rule restores the specified colors. */
+  .nav-links a.btn-gold {
+    color: var(--white);
+    font-weight: 700;
   }
   
   .section {
@@ -256,7 +268,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   
   .card {
     background: var(--bg-card);
-    border: 1px solid rgba(124, 58, 237, 0.2);
+    border: 1px solid rgba(109, 40, 217, 0.2);
     border-radius: 16px;
     padding: var(--space-lg);
     transition: all 0.3s ease;
@@ -264,7 +276,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   .card:hover {
     border-color: var(--purple);
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 12px 40px rgba(109, 40, 217, 0.2);
   }
   
   /* ===== NAV ===== */
@@ -276,7 +288,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     z-index: 1000;
     background: rgba(15, 15, 26, 0.9);
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+    border-bottom: 1px solid rgba(109, 40, 217, 0.2);
     padding: 0.75rem 0;
   }
   .nav-inner {
@@ -303,6 +315,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+  .brand-chip {
+    width: 36px; height: 36px;
+    background: #FFFFFF;
+    border-radius: 9px;
+    padding: 3px;
+    flex: none;
+  }
   .nav-links {
     display: flex;
     list-style: none;
@@ -315,7 +334,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     font-weight: 500;
     transition: color 0.2s;
   }
-  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover { color: var(--green-tint); }
   .mobile-toggle {
     display: none;
     background: none;
@@ -323,11 +342,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     color: var(--white);
     font-size: 1.5rem;
     cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
   }
   
   @media (max-width: 768px) {
     .nav-links { display: none; }
     .mobile-toggle { display: block; }
+    /* Keep the menu button clear of the fixed language pill at the top-right
+       (axe target-size: the pill partially obscured it — fixed 2026-11-30). */
+    .mobile-toggle { margin-right: 4.5rem; }
   }
 
   /* ===== HERO ===== */
@@ -344,8 +368,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: radial-gradient(ellipse at 30% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+    background: radial-gradient(ellipse at 30% 20%, rgba(109, 40, 217, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(21, 128, 61, 0.1) 0%, transparent 50%);
     pointer-events: none;
   }
   .hero-content {
@@ -359,8 +383,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(124, 58, 237, 0.15);
-    border: 1px solid rgba(124, 58, 237, 0.3);
+    background: rgba(109, 40, 217, 0.15);
+    border: 1px solid rgba(109, 40, 217, 0.3);
     border-radius: 50px;
     padding: 0.5rem 1.25rem;
     font-size: 0.875rem;
@@ -412,7 +436,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   /* ===== FOOTER ===== */
   .footer {
     background: var(--darker);
-    border-top: 1px solid rgba(124, 58, 237, 0.15);
+    border-top: 1px solid rgba(109, 40, 217, 0.15);
     padding: var(--space-2xl) 0 var(--space-lg);
   }
   .footer-grid {
@@ -428,7 +452,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   .footer ul { list-style: none; }
   .footer ul li { margin-bottom: 0.5rem; }
   .footer ul a { color: rgba(255,255,255,0.5); font-size: 0.875rem; }
-  .footer ul a:hover { color: var(--gold); }
+  .footer ul a:hover { color: var(--green-tint); }
   .footer-bottom {
     text-align: center;
     padding-top: var(--space-lg);

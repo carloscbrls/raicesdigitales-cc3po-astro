@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const historias = await getCollection('historias');
+  return historias.map((h) => ({ params: { slug: h.id }, props: { entry: h } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fmt = new Intl.DateTimeFormat('es-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title={`${entry.data.title} — Raíces Digitales`} description={entry.data.description}>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img class="brand-chip" src="/images/logo-symbol.svg" alt="" width="36" height="36" /> Raíces Digitales
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#reuniones">Reuniones</a></li>
+        <li><a href="/#que-es">Qué Es</a></li>
+        <li><a href="/#historia">Historia</a></li>
+        <li><a href="/historias/" aria-current="page">Historias</a></li>
+        <li><a href="/#enfoque">Enfoque</a></li>
+        <li><a href="/#talleres">Talleres</a></li>
+        <li><a href="/#ubicaciones">Ubicaciones</a></li>
+        <li><a href="/#unete" class="btn btn-gold" style="padding:0.5rem 1.25rem;font-size:0.875rem;">Asistir a Reunión</a></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Menú" aria-expanded="false" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <article class="section" style="padding-top:9rem;">
+    <div class="container" style="max-width:760px;">
+      <p style="font-size:0.9rem;"><a href="/historias/" style="color:var(--green-tint);">← Todas las historias</a></p>
+      <p style="font-size:0.85rem;color:var(--green-tint);font-weight:600;margin-top:1.5rem;">{fmt.format(entry.data.pubDate)}</p>
+      <h1 style="margin:0.75rem 0 1rem;">{entry.data.title}</h1>
+      <p style="font-size:1.1rem;">{entry.data.description}</p>
+
+      {entry.data.audio && (
+        <div class="card" style="margin:2rem 0;">
+          <h2 style="font-size:1.15rem;margin-bottom:0.75rem;">🎧 Escucha esta historia</h2>
+          <audio controls src={entry.data.audio} style="width:100%;">
+            Tu navegador no soporta audio. <a href={entry.data.audio}>Descargar el audio</a>
+          </audio>
+        </div>
+      )}
+
+      <div class="historia-body">
+        <Content />
+      </div>
+
+      <p style="margin-top:3rem;"><a href="/historias/" class="btn btn-secondary">← Volver a Historias</a></p>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:var(--white);">
+          <img class="brand-chip" src="/images/logo-symbol.svg" alt="" width="36" height="36" /> Raíces Digitales
+        </div>
+        <p>Fe × Tecnología × Comunidad<br>Donde la fe se encuentra con la tecnología.</p>
+        <p style="margin-top:0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.8);">Un programa de CC3PO LLC</p>
+      </div>
+      <div>
+        <h3>Reuniones</h3>
+        <ul>
+          <li><a href="/#reuniones">Próxima Reunión</a></li>
+          <li><a href="/#talleres">Talleres</a></li>
+          <li><a href="/#ubicaciones">Ubicaciones</a></li>
+          <li><a href="/#unete">Confirmar Asistencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sobre Nosotros</h3>
+        <ul>
+          <li><a href="/#que-es">Qué Es</a></li>
+          <li><a href="/#historia">Nuestra Historia</a></li>
+          <li><a href="/historias/">Historias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conecta</h3>
+        <ul>
+          <li><a href="https://cc3po.com">CC3PO</a></li>
+          <li><a href="https://ccfamily.com/blog/">Blog de CCFamily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" style="max-width:var(--max-width);margin:0 auto;padding:0 var(--space-md);">
+      <p>© 2026 Raíces Digitales. Un programa de CC3PO LLC. Todos los derechos reservados.</p>
+      <p style="margin-top:0.25rem;">✝ "Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos." — Mateo 18:20</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        navLinks.style.display = expanded ? 'none' : 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '100%';
+        navLinks.style.left = '0';
+        navLinks.style.right = '0';
+        navLinks.style.background = 'rgba(15,15,26,0.98)';
+        navLinks.style.padding = '1rem';
+        navLinks.style.borderBottom = '1px solid rgba(109,40,217,0.3)';
+      });
+    }
+  </script>
+
+</Layout>
+
+<style>
+  .historia-body p { margin-bottom: 1.1rem; }
+  .historia-body h2, .historia-body h3 { margin: 2rem 0 0.75rem; }
+  .historia-body a { color: var(--green-tint); text-decoration: underline; }
+  .historia-body ul, .historia-body ol { color: rgba(255,255,255,0.8); margin: 0 0 1.1rem 1.5rem; line-height: 1.7; }
+  .historia-body strong { color: var(--white); }
+</style>
